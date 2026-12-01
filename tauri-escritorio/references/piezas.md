@@ -1,4 +1,4 @@
-# Piezas de escritorio (tomadas de Finanzas)
+# Piezas de escritorio
 
 ## Bandeja (icono en la barra de menús)
 

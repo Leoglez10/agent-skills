@@ -29,19 +29,19 @@ Cada skill vive en su propia carpeta y es autónoma: no hay build, no hay depend
 | [`readme-completo`](./readme-completo/SKILL.md) | 2.4 | Apache-2.0 | Inspecciona un repositorio real y crea o actualiza un `README.md` profesional, verificable y comprensible para usuarios no técnicos y desarrolladores. | `readme`, `crear readme`, `mejorar readme`, `documentar proyecto`, `documentación principal`, `actualizar readme`, `hacer readme completo` |
 | [`repo-presentacion`](./repo-presentacion/SKILL.md) | 1.0 | Apache-2.0 | Audita cómo se ve un repositorio en GitHub más allá del README (About, topics, social preview, releases, archivos de comunidad) y entrega mejoras con comandos `gh` listos, sin aplicarlas sin tu aprobación. | `presentación del repo`, `mejorar repo`, `repo completo`, `About`, `topics`, `social preview`, `releases`, `community standards` |
 
-### Paquete: apps de escritorio al estilo Finanzas
+### Paquete: apps de escritorio sin slop
 
-Siete skills que capturan el diseño, la UX y la arquitectura de [Finanzas](https://github.com/Leoglez10/finanzas) para construir otras apps con el mismo nivel. `app-escritorio-blueprint` es la entrada: mapea Finanzas al dominio nuevo y aplica las demás en orden, con un ciclo de capturas que se repite hasta llegar a la paridad.
+Siete skills que guían al agente para construir una app de escritorio con diseño, UX y arquitectura cuidados, sin el aspecto de "hecho por IA". `app-escritorio-blueprint` es la entrada: recorre una checklist de lo que tiene una app bien hecha, la adapta a tu dominio y aplica las demás en orden, con un ciclo de capturas que se repite hasta cumplirla.
 
 | Skill | Versión | Qué hace | Se activa cuando dices |
 |---|---|---|---|
-| [`app-escritorio-blueprint`](./app-escritorio-blueprint/SKILL.md) | 1.0 | Orquesta el paquete: inventario de Finanzas, mapa de paridad y plan por fases | `app como Finanzas`, `nueva app de escritorio`, `blueprint de app` |
+| [`app-escritorio-blueprint`](./app-escritorio-blueprint/SKILL.md) | 1.1 | Orquesta el paquete: checklist de app de escritorio, tabla de cobertura y plan por fases | `nueva app de escritorio`, `blueprint de app`, `app sin slop` |
 | [`diseno-sin-slop`](./diseno-sin-slop/SKILL.md) | 1.0 | Tokens, `DESIGN.md`, lista de prohibidos y auditoría contra el look "hecho por IA" | `diseño muy IA`, `quitar AI slop`, `DESIGN.md`, `design tokens` |
 | [`ux-shell-escritorio`](./ux-shell-escritorio/SKILL.md) | 1.0 | Sidebar, Ajustes por pestañas, diálogos, toast con deshacer, textos y estados vacíos | `sidebar`, `ajustes`, `diálogos`, `deshacer` |
 | [`registro-comandos`](./registro-comandos/SKILL.md) | 1.0 | Un registro de comandos para menú nativo, ⌘K y tabla de atajos; ⌘ ↔ Ctrl | `paleta de comandos`, `⌘K`, `atajos`, `menú nativo` |
 | [`tauri-escritorio`](./tauri-escritorio/SKILL.md) | 1.0 | Tauri 2: ventanas, bandeja, captura rápida, atajo global, avisos, actualizaciones firmadas | `Tauri`, `bandeja`, `captura rápida`, `updater` |
 | [`mcp-para-app`](./mcp-para-app/SKILL.md) | 1.0 | Servidor MCP en Rust que comparte el núcleo de la app, con estado "conectado" en Ajustes | `servidor MCP`, `agentes IA`, `rmcp` |
-| [`qa-visual-loop`](./qa-visual-loop/SKILL.md) | 1.0 | Maneja la app real con scripts PASS/FAIL y captura cada pantalla en claro y oscuro | `QA visual`, `capturas claro y oscuro`, `paridad` |
+| [`qa-visual-loop`](./qa-visual-loop/SKILL.md) | 1.0 | Maneja la app real con scripts PASS/FAIL y captura cada pantalla en claro y oscuro | `QA visual`, `capturas claro y oscuro`, `ciclo de QA` |
 
 Cada skill también se instala sola:
 
@@ -51,19 +51,19 @@ npx skills add Leoglez10/agent-skills --skill diseno-sin-slop
 
 #### Empezar una app nueva con el paquete
 
-Abre tu agente dentro de la carpeta del proyecto nuevo y pega este prompt. Cambia la última línea por la descripción de tu app. El agente instala las 7 skills, las lee y te acompaña fase por fase hasta que la app tenga lo mismo que Finanzas.
+Abre tu agente dentro de la carpeta del proyecto nuevo y pega este prompt. Cambia la última línea por la descripción de tu app. El agente instala las 7 skills, las lee y te acompaña fase por fase hasta que la app cumpla la checklist.
 
 ```text
-Quiero crear una app de escritorio nueva con el mismo diseño, UX y funcionamiento que Finanzas, usando el paquete de skills de Leoglez10/agent-skills.
+Quiero crear una app de escritorio nueva con diseño y UX de calidad, sin aspecto de hecha por IA, usando el paquete de skills de Leoglez10/agent-skills.
 
 1. Instala las skills del paquete:
    npx skills add Leoglez10/agent-skills --skill app-escritorio-blueprint diseno-sin-slop ux-shell-escritorio registro-comandos tauri-escritorio mcp-para-app qa-visual-loop -y
    Si npx no está disponible, clona https://github.com/Leoglez10/agent-skills y copia esas 7 carpetas completas a tu directorio de skills.
-2. Si no ves las skills en esta sesión, lee los SKILL.md directamente desde donde se instalaron. Empieza por app-escritorio-blueprint y su references/inventario-finanzas.md.
+2. Si no ves las skills en esta sesión, lee los SKILL.md directamente desde donde se instalaron. Empieza por app-escritorio-blueprint y su references/checklist-app.md.
 3. Hazme la entrevista corta de esa skill, una pregunta a la vez, y espera mis respuestas.
-4. Arma el mapa de paridad (pieza de Finanzas → pieza de mi app) y el plan por fases en odd/tasks/[nombre-de-la-app].md.
+4. Recorre la checklist (qué pieza aplica a mi app y cuál se descarta, con motivo) y arma el plan por fases en odd/tasks/[nombre-de-la-app].md.
 5. Avanza fase por fase cargando la skill que indica cada una. Un commit por tarea, con su verificación (tests, QA en PASS o capturas).
-6. Desde la fase 3, corre el ciclo de qa-visual-loop en cada cambio visual y repite hasta que la tabla de paridad esté completa.
+6. Desde la fase 3, corre el ciclo de qa-visual-loop en cada cambio visual y repite hasta que la tabla de cobertura esté completa.
 7. No hagas push ni abras PR sin preguntarme.
 
 Mi app: [qué hace, para quién y sus pantallas principales]
@@ -207,7 +207,7 @@ agent-skills/
 │       ├── presentation-checklist.md
 │       └── topics-and-about.md
 ├── app-escritorio-blueprint/ ← Entrada del paquete de apps de escritorio
-│   └── references/inventario-finanzas.md
+│   └── references/checklist-app.md
 ├── diseno-sin-slop/          ← references/ (investigación, auditoría) + assets/ (tokens.css, DESIGN.template.md)
 ├── ux-shell-escritorio/      ← references/ (sidebar, ajustes, interacción) + assets/ (undo.ts, dialogs.ts)
 ├── registro-comandos/        ← assets/ (commands.ts, keys.ts + test, menu.rs)

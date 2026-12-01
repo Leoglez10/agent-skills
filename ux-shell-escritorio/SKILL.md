@@ -1,6 +1,6 @@
 ---
 name: ux-shell-escritorio
-description: "Trigger: sidebar, barra lateral, ajustes, settings, diálogos, toast, deshacer, primeros pasos, UX de app de escritorio. Arma el shell y las interacciones de una app al estilo Finanzas."
+description: "Trigger: sidebar, barra lateral, ajustes, settings, diálogos, toast, deshacer, primeros pasos, UX de app de escritorio. Arma el shell y las interacciones de una app de escritorio cuidada: sidebar, ajustes por pestañas, diálogos y deshacer en vez de confirmaciones."
 license: Apache-2.0
 metadata:
   author: "Leoglez10"

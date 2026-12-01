@@ -1,5 +1,5 @@
-/* Starter stylesheet taken from Finanzas (desktop/src/styles/app.css), renamed for any domain:
-   income → success, expense → danger, violet → accent. Put the font files in ./fonts with their licenses.
+/* Starter stylesheet with semantic tokens (success, danger, accent) for any domain.
+   Put the font files in ./fonts with their licenses.
    Swap the faces if you want; keep one UI sans and one mono for numbers. */
 @font-face { font-family: "Funnel Sans"; font-weight: 300 800; font-display: block; src: url(./fonts/funnel-sans.woff2) format("woff2"); }
 @font-face { font-family: "Funnel Display"; font-weight: 400 700; font-display: block; src: url(./fonts/funnel-display.woff2) format("woff2"); }

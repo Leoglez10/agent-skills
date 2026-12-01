@@ -1,6 +1,6 @@
 ---
 name: tauri-escritorio
-description: "Trigger: Tauri, app de escritorio, bandeja, tray, captura rápida, atajo global, actualizaciones, updater, notificaciones. Arma una app Tauri 2 multiplataforma con la base de Finanzas."
+description: "Trigger: Tauri, app de escritorio, bandeja, tray, captura rápida, atajo global, actualizaciones, updater, notificaciones. Arma una app Tauri 2 multiplataforma con bandeja, captura rápida, avisos y actualizaciones firmadas."
 license: Apache-2.0
 metadata:
   author: "Leoglez10"

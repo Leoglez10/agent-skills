@@ -1,4 +1,4 @@
-//! Tool specs and dispatch, shape taken from Finanzas (crates/finanzas-mcp/src/tools.rs).
+//! Tool specs and dispatch for the MCP server.
 use app_core::store::Store;
 use serde_json::{json, Value};
 

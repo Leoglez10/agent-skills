@@ -1,17 +1,17 @@
 ---
 name: qa-visual-loop
-description: "Trigger: QA visual, capturas claro y oscuro, harness de QA, probar la app real, ciclo hasta paridad, comparar con referencia. Maneja la app real y repite tareas hasta igualar la referencia."
+description: "Trigger: QA visual, capturas claro y oscuro, harness de QA, probar la app real, ciclo de QA, cobertura de la checklist. Maneja la app real y repite tareas hasta cumplir la checklist."
 license: Apache-2.0
 metadata:
   author: "Leoglez10"
   version: "1.0"
 ---
 
-# Skill: Ciclo de QA visual hasta paridad
+# Skill: Ciclo de QA visual
 
 ## Activation Contract
 
-Cargar al verificar cambios de UI en una app de escritorio Tauri, al capturar todas las pantallas en claro y oscuro, o al iterar una app nueva hasta que se parezca a una referencia (por ejemplo Finanzas). Lo usan `app-escritorio-blueprint` y `diseno-sin-slop` en cada tarea visual.
+Cargar al verificar cambios de UI en una app de escritorio Tauri, al capturar todas las pantallas en claro y oscuro, o al iterar una app nueva hasta que cumpla la checklist de `app-escritorio-blueprint`. Lo usan `app-escritorio-blueprint` y `diseno-sin-slop` en cada tarea visual.
 
 ## Hard Rules
 
@@ -29,7 +29,7 @@ Cargar al verificar cambios de UI en una app de escritorio Tauri, al capturar to
 |---|---|
 | Cambio de comportamiento | Script en `qa/<tema>.js` con `assets/qa-template.js` + `run.sh` |
 | Cambio visual | `shots.sh <dir>` antes y después; revisar claro y oscuro |
-| Igualar una referencia | Correr el ciclo de `references/ciclo.md` hasta que la tabla de paridad esté completa |
+| Llevar una app nueva al nivel de la checklist | Correr el ciclo de `references/ciclo.md` hasta que la tabla de cobertura esté completa |
 | Windows/Linux | `screencapture` es solo macOS: capturar con la herramienta del SO o desde la webview; los scripts PASS/FAIL funcionan igual |
 | Se repite el mismo fallo dos veces | Parar, escribir la causa en el log y cambiar de hipótesis |
 
@@ -46,7 +46,7 @@ Cargar al verificar cambios de UI en una app de escritorio Tauri, al capturar to
 ```text
 Scripts QA: N PASS / M FAIL (lista de FAIL con mensaje)
 Capturas: <dir> con <pantalla>-<light|dark>.png · revisadas: sí/no
-Paridad: X/Y piezas del inventario · siguiente brecha: <una>
+Cobertura: X/Y piezas de la checklist · siguiente brecha: <una>
 ```
 
 ## References

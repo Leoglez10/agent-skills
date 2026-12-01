@@ -1,4 +1,4 @@
-//! MCP server over stdio, taken from Finanzas (crates/finanzas-mcp/src/main.rs).
+//! MCP server over stdio.
 //! Replace `app_core` with your domain crate; it must expose Store::{default_path, profile_path, open}
 //! and an agents module with heartbeat_dir / beat / BEAT / Agent::from_client (see references/agentes.md).
 use std::{collections::HashMap, sync::Mutex};

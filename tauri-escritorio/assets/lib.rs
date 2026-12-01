@@ -1,4 +1,4 @@
-//! App entry, taken from Finanzas (desktop/src-tauri/src/lib.rs). Replace APP_DEV_EVAL and add your commands.
+//! App entry. Replace APP_DEV_EVAL and add your commands.
 //! Cargo deps: tauri 2 (features: tray-icon), tauri-plugin-{autostart,opener,global-shortcut,updater,process,dialog,notification}.
 mod menu;
 mod tray;

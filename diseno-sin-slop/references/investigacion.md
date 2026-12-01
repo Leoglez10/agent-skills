@@ -1,6 +1,6 @@
 # Investigación: cómo se ve una app de escritorio buena y qué delata a la IA
 
-Fuente: rediseño de Finanzas (rama `feat/redesign-no-slop`, PR #26, noviembre 2026).
+Base de evidencia detrás de las reglas de `diseno-sin-slop`.
 
 ## Evidencia
 
@@ -14,18 +14,18 @@ Fuente: rediseño de Finanzas (rama `feat/redesign-no-slop`, PR #26, noviembre 2
 
 ## Decisiones de stack
 
-- Se evaluaron Rune y GPUI: Rune es pre-release y macOS-first, GPUI es pre-1.0; ambos implican reescribir la UI. Se quedó Tauri + Svelte.
+- Rune y GPUI: Rune es pre-release y macOS-first, GPUI es pre-1.0; ambos implican reescribir la UI. Para una app que ya existe, Tauri + Svelte basta.
 - "No tan nativa": una app multiplataforma debe verse igual en todos lados. Por eso fuentes propias y no `system-ui`; la única concesión nativa es la paleta "Sistema" que usa el color de acento del SO.
 
-## Auditoría inicial de Finanzas (para comparar)
+## Auditoría típica de una app hecha con IA
 
-Fuente del sistema, sin degradados (bien); `--glass` + `backdrop-filter` en 3 sitios; 5 reglas uppercase; 11 radios distintos; 8 radios pastilla; métricas con icono en cuadro; lema bajo el logo; ✨ en actualizaciones.
+Lo que suele aparecer en la primera pasada: `--glass` + `backdrop-filter` en varios sitios; reglas en mayúsculas con tracking; una docena de radios distintos; radios pastilla; métricas con icono en cuadro; lema bajo el logo; ✨ en avisos o actualizaciones. Cada hallazgo se cuenta para medir el avance.
 
-## Resultado
+## Resultado de referencia
 
-Marca solo texto (Funnel Display), UI en Funnel Sans variable 300–800, cifras en DM Mono 400/500 (el archivo 500 se declara 500–900 para que el negrito nunca se sintetice, `letter-spacing: -.03em`). Cuerpo 13px, título 24px. Tablas densas: `th` 8/12, `td` 6/12. Tarjetas con borde, sin sombra; padding 16.
+Una combinación que funciona: marca solo texto (Funnel Display), UI en Funnel Sans variable 300–800, cifras en DM Mono 400/500 (el archivo 500 se declara 500–900 para que el negrito nunca se sintetice, `letter-spacing: -.03em`). Cuerpo 13px, título 24px. Tablas densas: `th` 8/12, `td` 6/12. Tarjetas con borde, sin sombra; padding 16.
 
-## Lo que aprendimos al migrar
+## Trampas comunes al migrar
 
 - Un `button.link` global puede pisar `.kpi`: revisar especificidad cuando una celda clicable pierde fondo.
 - Leyendas de gráficas se desbordan en anchos medios: que envuelvan bajo la gráfica (`flex-basis`) con elipsis.
