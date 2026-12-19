@@ -28,6 +28,7 @@ Cada skill vive en su propia carpeta y es autónoma: no hay build, no hay depend
 |---|---|---|---|---|
 | [`readme-completo`](./readme-completo/SKILL.md) | 2.4 | Apache-2.0 | Inspecciona un repositorio real y crea o actualiza un `README.md` profesional, verificable y comprensible para usuarios no técnicos y desarrolladores. | `readme`, `crear readme`, `mejorar readme`, `documentar proyecto`, `documentación principal`, `actualizar readme`, `hacer readme completo` |
 | [`repo-presentacion`](./repo-presentacion/SKILL.md) | 1.0 | Apache-2.0 | Audita cómo se ve un repositorio en GitHub más allá del README (About, topics, social preview, releases, archivos de comunidad) y entrega mejoras con comandos `gh` listos, sin aplicarlas sin tu aprobación. | `presentación del repo`, `mejorar repo`, `repo completo`, `About`, `topics`, `social preview`, `releases`, `community standards` |
+| [`pdf-darkline`](./pdf-darkline/SKILL.md) | 1.0 | Apache-2.0 | Hace el trabajo con PDF en la app Darkline cuando la tarea cabe ahí, y usa herramientas de terminal (poppler, qpdf, Ghostscript, OCRmyPDF) solo para lo que Darkline no hace. Si falta una herramienta, recomienda cómo instalarla. | `pdf`, `unir pdf`, `comprimir pdf`, `OCR`, `pdf a Word`, `html a pdf`, `pdf en lote` |
 
 ### Paquete: apps de escritorio sin slop
 
@@ -206,6 +207,7 @@ agent-skills/
 │       ├── audit-commands.md
 │       ├── presentation-checklist.md
 │       └── topics-and-about.md
+├── pdf-darkline/            ← PDF con Darkline primero; references/instalacion.md
 ├── app-escritorio-blueprint/ ← Entrada del paquete de apps de escritorio
 │   └── references/checklist-app.md
 ├── diseno-sin-slop/          ← references/ (investigación, auditoría) + assets/ (tokens.css, DESIGN.template.md)
