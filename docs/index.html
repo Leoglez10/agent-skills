@@ -8,7 +8,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="agent-skills — Skills para agentes de código">
 <meta property="og:description" content="Instrucciones especializadas que le enseñan a un agente de código a ejecutar una tarea con criterio profesional. Sin build, sin dependencias.">
-<meta property="og:image" content="https://raw.githubusercontent.com/Leoglez10/agent-skills/main/.github/assets/social-preview.png?v=2">
+<meta property="og:image" content="https://raw.githubusercontent.com/Leoglez10/agent-skills/main/.github/assets/social-preview.png?v=3">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="agent-skills: 9 skills en formato SKILL.md para agentes de código">
+<meta property="og:url" content="https://leoglez10.github.io/agent-skills/">
+<meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0f1f10">
@@ -63,6 +68,7 @@
     <a class="nav__logo" href="#top"><svg class="logo-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 11h9M9 16h14M9 21h6"/></svg>agent-skills</a>
     <nav class="nav__links" aria-label="Navegación principal">
       <div class="nav__item"><a class="nav__link" href="#skills">Skills</a></div>
+      <div class="nav__item"><a class="nav__link" href="#repo-completo">Repo completo</a></div>
       <div class="nav__item"><a class="nav__link" href="#apps-escritorio">Apps de escritorio</a></div>
       <div class="nav__item"><a class="nav__link" href="#instalacion">Instalación</a></div>
       <div class="nav__item"><a class="nav__link" href="#principios">Principios</a></div>
@@ -124,7 +130,7 @@
     </div></div>
   </section>
 
-  <section class="section" id="skills" aria-labelledby="skills-title">
+  <section class="section flow" id="skills" aria-labelledby="skills-title">
     <div class="wrap">
       <div class="section-head">
         <p class="t-label muted eyebrow">Catálogo</p>
@@ -136,6 +142,7 @@
             <div class="sk-top"><span class="sk-n mono">01</span><span class="badge badge--accent">v3.0</span><span class="badge">Apache-2.0</span></div>
             <h3 id="skill-repo-completo" class="mono">repo-completo</h3>
             <p>Escribe un <code>README.md</code> verificado contra el código y completa el panel de GitHub: descripción, web, topics y releases. Aplica los cambios directamente, guarda el estado previo y reporta.</p>
+            <div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills <span class="nw">--skill</span> <span class="nw">repo-completo</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill repo-completo" aria-label="Copiar el comando para instalar repo-completo"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div>
             <p class="t-label muted sk-trig-label">Se activa cuando dices</p><ul class="sk-trig"><li>readme</li><li>documentar proyecto</li><li>mejorar repo</li><li>repo completo</li><li>About</li><li>topics</li><li>web</li><li>releases</li><li>social preview</li></ul>
             <ul class="sk-links"><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/repo-completo/SKILL.md">SKILL.md</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/repo-completo/references">8 referencias</a></li></ul>
           </article>
@@ -143,6 +150,7 @@
             <div class="sk-top"><span class="sk-n mono">02</span><span class="badge badge--accent">v1.0</span><span class="badge">Apache-2.0</span></div>
             <h3 id="skill-pdf-darkline" class="mono">pdf-darkline</h3>
             <p>Hace el trabajo con PDF en la app Darkline cuando la tarea cabe ahí, y usa herramientas de terminal solo para lo que Darkline no hace. Si falta una herramienta, recomienda cómo instalarla en vez de instalarla sola.</p>
+            <div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills <span class="nw">--skill</span> <span class="nw">pdf-darkline</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill pdf-darkline" aria-label="Copiar el comando para instalar pdf-darkline"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div>
             <p class="t-label muted sk-trig-label">Se activa cuando dices</p><ul class="sk-trig"><li>pdf</li><li>unir pdf</li><li>comprimir pdf</li><li>OCR</li><li>pdf a Word</li><li>html a pdf</li><li>pdf en lote</li></ul>
             <ul class="sk-links"><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/pdf-darkline/SKILL.md">SKILL.md</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/pdf-darkline/references">1 referencia</a></li></ul>
           </article>
@@ -150,100 +158,106 @@
     </div>
   </section>
 
-  <section class="section" id="paquete" style="--h: 2" aria-labelledby="pack-title">
+  <section class="section flow" id="repo-completo" aria-labelledby="rc-title">
+    <div class="wrap">
+      <div class="grid rc-grid">
+        <div class="span-6 rc-text">
+          <div class="section-head">
+            <p class="t-label muted eyebrow">Nueva · repo-completo</p>
+            <h2 id="rc-title">Tu repo, completo de una vez</h2>
+            <p>Pídelo con una frase. La skill lee el código, escribe el README y completa el panel de GitHub sin preguntarte. Al final te muestra qué cambió y cómo deshacerlo.</p>
+          </div>
+          <ul class="rc-say" aria-label="Frases para usar repo-completo">
+            <li><div class="code code--one"><pre><code>Completa mi repo</code></pre><button class="copy" type="button" data-copy="Completa mi repo" aria-label="Copiar «Completa mi repo»"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div><p>README y panel de GitHub.</p></li>
+            <li><div class="code code--one"><pre><code>Mejora el README</code></pre><button class="copy" type="button" data-copy="Mejora el README" aria-label="Copiar «Mejora el README»"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div><p>Solo archivos locales.</p></li>
+            <li><div class="code code--one"><pre><code>Completa el About, los topics y la web</code></pre><button class="copy" type="button" data-copy="Completa el About, los topics y la web" aria-label="Copiar «Completa el About, los topics y la web»"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div><p>Solo GitHub.</p></li>
+          </ul>
+          <p class="rc-note">Necesita <a class="link" href="https://cli.github.com/">gh</a> con sesión iniciada para cambiar GitHub. Guarda la descripción, la web y los topics anteriores, y no crea un release si eso dispararía un workflow.</p>
+        </div>
+        <div class="span-6 rc-demo">
+          <figure class="gh-panel gh-panel--off"><figcaption>Antes</figcaption><p class="gh-panel__h">About</p><p class="gh-panel__empty">No description, website, or topics provided.</p></figure>
+          <figure class="gh-panel gh-panel--on"><figcaption>Después</figcaption><p class="gh-panel__h">About</p><p>Colección de skills en formato SKILL.md para Claude Code, OpenCode y Codex.</p><p class="gh-panel__web">leoglez10.github.io/agent-skills</p><ul class="gh-panel__topics"><li>ai-agents</li><li>claude-code</li><li>llm</li><li>prompt-engineering</li><li>skills</li></ul></figure>
+          <p class="rc-cap">Ejemplo ilustrativo del panel About.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section flow" id="apps-escritorio" aria-labelledby="pack-title">
     <div class="wrap">
         <div class="section-head pk-head">
-          <h2 id="pack-title">Paquete: apps de escritorio</h2>
-          <p>Siete skills que se usan juntas con <a class="link" href="#apps-escritorio">un solo prompt</a>, o una por una: cada tarjeta trae su comando para instalar solo esa.</p>
+          <p class="t-label muted eyebrow">Paquete de 7 skills</p>
+          <h2 id="pack-title">Crea una app de escritorio sin slop</h2>
+          <p>Guían al agente en diseño, UX y arquitectura, sin el aspecto de hecha por IA. Pega el prompt en la carpeta de tu proyecto nuevo y te acompaña fase por fase, o instala solo la skill que necesites.</p>
+        </div>
+        <div class="card m-nolift app-card pk-prompt">
+          <div class="pk-prompt__top">
+            <div><h3>Un prompt para usar las siete</h3><p>Cambia la última línea por la descripción de tu app.</p></div>
+            <button class="btn btn--primary btn-copy" type="button" data-copy="Quiero crear una app de escritorio nueva con diseño y UX de calidad, sin aspecto de hecha por IA, usando el paquete de skills de Leoglez10/agent-skills.
+
+1. Instala las skills del paquete:
+   npx skills add Leoglez10/agent-skills --skill app-escritorio-blueprint diseno-sin-slop ux-shell-escritorio registro-comandos tauri-escritorio mcp-para-app qa-visual-loop -y
+   Si npx no está disponible, clona https://github.com/Leoglez10/agent-skills y copia esas 7 carpetas completas a tu directorio de skills.
+2. Si no ves las skills en esta sesión, lee los SKILL.md directamente desde donde se instalaron. Empieza por app-escritorio-blueprint y su references/checklist-app.md.
+3. Hazme la entrevista corta de esa skill, una pregunta a la vez, y espera mis respuestas.
+4. Recorre la checklist (qué pieza aplica a mi app y cuál se descarta, con motivo) y arma el plan por fases en odd/tasks/[nombre-de-la-app].md.
+5. Avanza fase por fase cargando la skill que indica cada una. Un commit por tarea, con su verificación (tests, QA en PASS o capturas).
+6. Desde la fase 3, corre el ciclo de qa-visual-loop en cada cambio visual y repite hasta que la tabla de cobertura esté completa.
+7. No hagas push ni abras PR sin preguntarme.
+
+Mi app: [qué hace, para quién y sus pantallas principales]"><span class="btn-copy__idle">Copiar prompt</span><span class="btn-copy__done" aria-hidden="true">Copiado</span></button>
+          </div>
+          <details class="pk-details"><summary>Ver el prompt completo</summary><div class="code code--prompt"><pre><code>Quiero crear una app de escritorio nueva con diseño y UX de calidad, sin aspecto de hecha por IA, usando el paquete de skills de Leoglez10/agent-skills.
+
+1. Instala las skills del paquete:
+   npx skills add Leoglez10/agent-skills --skill app-escritorio-blueprint diseno-sin-slop ux-shell-escritorio registro-comandos tauri-escritorio mcp-para-app qa-visual-loop -y
+   Si npx no está disponible, clona https://github.com/Leoglez10/agent-skills y copia esas 7 carpetas completas a tu directorio de skills.
+2. Si no ves las skills en esta sesión, lee los SKILL.md directamente desde donde se instalaron. Empieza por app-escritorio-blueprint y su references/checklist-app.md.
+3. Hazme la entrevista corta de esa skill, una pregunta a la vez, y espera mis respuestas.
+4. Recorre la checklist (qué pieza aplica a mi app y cuál se descarta, con motivo) y arma el plan por fases en odd/tasks/[nombre-de-la-app].md.
+5. Avanza fase por fase cargando la skill que indica cada una. Un commit por tarea, con su verificación (tests, QA en PASS o capturas).
+6. Desde la fase 3, corre el ciclo de qa-visual-loop en cada cambio visual y repite hasta que la tabla de cobertura esté completa.
+7. No hagas push ni abras PR sin preguntarme.
+
+Mi app: [qué hace, para quién y sus pantallas principales]</code></pre></div></details>
         </div>
         <ol class="pk-rows">
           <li class="pk-row" aria-labelledby="skill-app-escritorio-blueprint">
             <div class="pk-id"><span class="sk-n mono">03</span><h3 id="skill-app-escritorio-blueprint" class="mono">app-escritorio-blueprint</h3><span class="pk-badges"><span class="badge badge--accent">v1.1</span><span class="badge">Apps de escritorio</span></span><ul class="sk-links"><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/app-escritorio-blueprint/SKILL.md">SKILL.md</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/app-escritorio-blueprint/references">1 referencia</a></li></ul></div>
-            <div class="pk-body"><p>La entrada del paquete. Recorre la checklist de una app de escritorio bien hecha (ventanas, sidebar, ajustes, comandos), la adapta a tu app y arma el plan por fases que usa las demás skills.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills --skill <span class="nw">app-escritorio-blueprint</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill app-escritorio-blueprint" aria-label="Copiar el comando para instalar app-escritorio-blueprint"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
+            <div class="pk-body"><p>La entrada del paquete. Recorre la checklist de una app de escritorio bien hecha (ventanas, sidebar, ajustes, comandos), la adapta a tu app y arma el plan por fases que usa las demás skills.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills <span class="nw">--skill</span> <span class="nw">app-escritorio-blueprint</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill app-escritorio-blueprint" aria-label="Copiar el comando para instalar app-escritorio-blueprint"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
             <div class="pk-trig"><p class="t-label muted sk-trig-label">Se activa cuando dices</p><ul class="sk-trig"><li>nueva app de escritorio</li><li>blueprint de app</li><li>app sin slop</li><li>app nativa multiplataforma</li></ul></div>
           </li>
           <li class="pk-row" aria-labelledby="skill-diseno-sin-slop">
             <div class="pk-id"><span class="sk-n mono">04</span><h3 id="skill-diseno-sin-slop" class="mono">diseno-sin-slop</h3><span class="pk-badges"><span class="badge badge--accent">v1.0</span><span class="badge">Apps de escritorio</span></span><ul class="sk-links"><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/diseno-sin-slop/SKILL.md">SKILL.md</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/diseno-sin-slop/references">2 referencias</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/diseno-sin-slop/assets">2 plantillas</a></li></ul></div>
-            <div class="pk-body"><p>Sistema de diseño para que tu app no se vea hecha por IA: tokens, <code>DESIGN.md</code>, lista de prohibidos y una auditoría con comandos para medirlo.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills --skill <span class="nw">diseno-sin-slop</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill diseno-sin-slop" aria-label="Copiar el comando para instalar diseno-sin-slop"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
+            <div class="pk-body"><p>Sistema de diseño para que tu app no se vea hecha por IA: tokens, <code>DESIGN.md</code>, lista de prohibidos y una auditoría con comandos para medirlo.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills <span class="nw">--skill</span> <span class="nw">diseno-sin-slop</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill diseno-sin-slop" aria-label="Copiar el comando para instalar diseno-sin-slop"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
             <div class="pk-trig"><p class="t-label muted sk-trig-label">Se activa cuando dices</p><ul class="sk-trig"><li>diseño muy IA</li><li>quitar AI slop</li><li>DESIGN.md</li><li>design tokens</li><li>rediseño</li><li>estilo OpenCode/Hex</li></ul></div>
           </li>
           <li class="pk-row" aria-labelledby="skill-ux-shell-escritorio">
             <div class="pk-id"><span class="sk-n mono">05</span><h3 id="skill-ux-shell-escritorio" class="mono">ux-shell-escritorio</h3><span class="pk-badges"><span class="badge badge--accent">v1.0</span><span class="badge">Apps de escritorio</span></span><ul class="sk-links"><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/ux-shell-escritorio/SKILL.md">SKILL.md</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/ux-shell-escritorio/references">3 referencias</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/ux-shell-escritorio/assets">2 plantillas</a></li></ul></div>
-            <div class="pk-body"><p>Sidebar plegable, Ajustes por pestañas, diálogos nativos, toast con deshacer en vez de “¿estás seguro?”, textos y estados vacíos.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills --skill <span class="nw">ux-shell-escritorio</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill ux-shell-escritorio" aria-label="Copiar el comando para instalar ux-shell-escritorio"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
+            <div class="pk-body"><p>Sidebar plegable, Ajustes por pestañas, diálogos nativos, toast con deshacer en vez de “¿estás seguro?”, textos y estados vacíos.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills <span class="nw">--skill</span> <span class="nw">ux-shell-escritorio</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill ux-shell-escritorio" aria-label="Copiar el comando para instalar ux-shell-escritorio"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
             <div class="pk-trig"><p class="t-label muted sk-trig-label">Se activa cuando dices</p><ul class="sk-trig"><li>sidebar</li><li>barra lateral</li><li>ajustes</li><li>settings</li><li>diálogos</li><li>toast</li><li>deshacer</li><li>primeros pasos</li><li>UX de app de escritorio</li></ul></div>
           </li>
           <li class="pk-row" aria-labelledby="skill-registro-comandos">
             <div class="pk-id"><span class="sk-n mono">06</span><h3 id="skill-registro-comandos" class="mono">registro-comandos</h3><span class="pk-badges"><span class="badge badge--accent">v1.0</span><span class="badge">Apps de escritorio</span></span><ul class="sk-links"><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/registro-comandos/SKILL.md">SKILL.md</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/registro-comandos/assets">4 plantillas</a></li></ul></div>
-            <div class="pk-body"><p>Un solo registro de comandos para el menú nativo, la paleta ⌘K y la tabla de atajos, con ⌘ convertido a Ctrl en Windows y Linux.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills --skill <span class="nw">registro-comandos</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill registro-comandos" aria-label="Copiar el comando para instalar registro-comandos"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
+            <div class="pk-body"><p>Un solo registro de comandos para el menú nativo, la paleta ⌘K y la tabla de atajos, con ⌘ convertido a Ctrl en Windows y Linux.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills <span class="nw">--skill</span> <span class="nw">registro-comandos</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill registro-comandos" aria-label="Copiar el comando para instalar registro-comandos"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
             <div class="pk-trig"><p class="t-label muted sk-trig-label">Se activa cuando dices</p><ul class="sk-trig"><li>paleta de comandos</li><li>⌘K</li><li>command palette</li><li>atajos de teclado</li><li>menú nativo</li><li>shortcuts</li></ul></div>
           </li>
           <li class="pk-row" aria-labelledby="skill-tauri-escritorio">
             <div class="pk-id"><span class="sk-n mono">07</span><h3 id="skill-tauri-escritorio" class="mono">tauri-escritorio</h3><span class="pk-badges"><span class="badge badge--accent">v1.0</span><span class="badge">Apps de escritorio</span></span><ul class="sk-links"><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/tauri-escritorio/SKILL.md">SKILL.md</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/tauri-escritorio/references">1 referencia</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/tauri-escritorio/assets">4 plantillas</a></li></ul></div>
-            <div class="pk-body"><p>App Tauri 2 completa: ventanas, icono en la barra de menús, captura rápida con atajo global, avisos y actualizaciones firmadas.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills --skill <span class="nw">tauri-escritorio</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill tauri-escritorio" aria-label="Copiar el comando para instalar tauri-escritorio"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
+            <div class="pk-body"><p>App Tauri 2 completa: ventanas, icono en la barra de menús, captura rápida con atajo global, avisos y actualizaciones firmadas.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills <span class="nw">--skill</span> <span class="nw">tauri-escritorio</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill tauri-escritorio" aria-label="Copiar el comando para instalar tauri-escritorio"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
             <div class="pk-trig"><p class="t-label muted sk-trig-label">Se activa cuando dices</p><ul class="sk-trig"><li>Tauri</li><li>app de escritorio</li><li>bandeja</li><li>tray</li><li>captura rápida</li><li>atajo global</li><li>actualizaciones</li><li>updater</li><li>notificaciones</li></ul></div>
           </li>
           <li class="pk-row" aria-labelledby="skill-mcp-para-app">
             <div class="pk-id"><span class="sk-n mono">08</span><h3 id="skill-mcp-para-app" class="mono">mcp-para-app</h3><span class="pk-badges"><span class="badge badge--accent">v1.0</span><span class="badge">Apps de escritorio</span></span><ul class="sk-links"><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/mcp-para-app/SKILL.md">SKILL.md</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/mcp-para-app/references">1 referencia</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/mcp-para-app/assets">2 plantillas</a></li></ul></div>
-            <div class="pk-body"><p>Servidor MCP en Rust que comparte el núcleo de tu app, para que Claude Code, Codex u OpenCode lean y operen tus datos.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills --skill <span class="nw">mcp-para-app</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill mcp-para-app" aria-label="Copiar el comando para instalar mcp-para-app"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
+            <div class="pk-body"><p>Servidor MCP en Rust que comparte el núcleo de tu app, para que Claude Code, Codex u OpenCode lean y operen tus datos.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills <span class="nw">--skill</span> <span class="nw">mcp-para-app</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill mcp-para-app" aria-label="Copiar el comando para instalar mcp-para-app"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
             <div class="pk-trig"><p class="t-label muted sk-trig-label">Se activa cuando dices</p><ul class="sk-trig"><li>servidor MCP</li><li>MCP de mi app</li><li>agentes IA</li><li>rmcp</li><li>conectar Claude/Codex/OpenCode a la app</li></ul></div>
           </li>
           <li class="pk-row" aria-labelledby="skill-qa-visual-loop">
             <div class="pk-id"><span class="sk-n mono">09</span><h3 id="skill-qa-visual-loop" class="mono">qa-visual-loop</h3><span class="pk-badges"><span class="badge badge--accent">v1.0</span><span class="badge">Apps de escritorio</span></span><ul class="sk-links"><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/qa-visual-loop/SKILL.md">SKILL.md</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/qa-visual-loop/references">1 referencia</a></li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/tree/main/qa-visual-loop/assets">5 plantillas</a></li></ul></div>
-            <div class="pk-body"><p>Maneja la app real con scripts PASS/FAIL y captura cada pantalla en claro y oscuro; repite hasta cumplir la checklist.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills --skill <span class="nw">qa-visual-loop</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill qa-visual-loop" aria-label="Copiar el comando para instalar qa-visual-loop"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
+            <div class="pk-body"><p>Maneja la app real con scripts PASS/FAIL y captura cada pantalla en claro y oscuro; repite hasta cumplir la checklist.</p><div class="code code--one"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills <span class="nw">--skill</span> <span class="nw">qa-visual-loop</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --skill qa-visual-loop" aria-label="Copiar el comando para instalar qa-visual-loop"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div></div>
             <div class="pk-trig"><p class="t-label muted sk-trig-label">Se activa cuando dices</p><ul class="sk-trig"><li>QA visual</li><li>capturas claro y oscuro</li><li>harness de QA</li><li>probar la app real</li><li>ciclo de QA</li><li>comparar con referencia</li></ul></div>
           </li>
         </ol>
-    </div>
-  </section>
-
-  <section class="section g2" id="apps-escritorio" aria-labelledby="apps-title">
-    <div class="wrap">
-      <div class="group">
-        <div class="grid grid--top">
-        <div class="section-head span-7">
-          <p class="t-label muted eyebrow">Paquete de 7 skills</p>
-          <h2 id="apps-title">Crea una app de escritorio sin slop</h2>
-          <p>Siete skills que guían al agente en diseño, UX y arquitectura de una app de escritorio, sin el aspecto de hecha por IA. Pega el prompt en tu agente, dentro de la carpeta del proyecto nuevo: instala el paquete, lee las skills y te acompaña fase por fase hasta que tu app cumpla la checklist.</p>
-        </div>
-        <div class="card app-card span-5">
-          <h3>Qué instala</h3>
-          <p>Cada una sirve sola; juntas las ordena <code>app-escritorio-blueprint</code>.</p>
-          <ul class="pack-list"><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/app-escritorio-blueprint/SKILL.md"><code>app-escritorio-blueprint</code></a> — La entrada: adapta la checklist a tu app y arma el plan por fases.</li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/diseno-sin-slop/SKILL.md"><code>diseno-sin-slop</code></a> — Tokens, DESIGN.md y auditoría contra el look hecho por IA.</li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/ux-shell-escritorio/SKILL.md"><code>ux-shell-escritorio</code></a> — Sidebar, Ajustes por pestañas, diálogos y deshacer desde el toast.</li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/registro-comandos/SKILL.md"><code>registro-comandos</code></a> — Un registro para menú nativo, ⌘K y la tabla de atajos.</li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/tauri-escritorio/SKILL.md"><code>tauri-escritorio</code></a> — Ventanas, bandeja, captura rápida, avisos y actualizaciones.</li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/mcp-para-app/SKILL.md"><code>mcp-para-app</code></a> — Servidor MCP que comparte el núcleo de la app.</li><li><a class="link" href="https://github.com/Leoglez10/agent-skills/blob/main/qa-visual-loop/SKILL.md"><code>qa-visual-loop</code></a> — Scripts PASS/FAIL y capturas claro/oscuro hasta cumplir la checklist.</li></ul>
-          <p class="pack-note">¿Solo quieres una? Cada tarjeta del <a class="link" href="#skills">catálogo</a> trae su comando, o usa <code>npx skills add Leoglez10/agent-skills --skill &lt;nombre&gt;</code>.</p>
-        </div>
-        </div>
-      </div>
-      <div class="grid grid--top">
-        <div class="card m-nolift app-card span-12">
-          <div class="h3-row"><h3>Prompt para tu agente</h3><span class="badge badge--accent">Copia y pega</span></div>
-          <p>Cambia la última línea por la descripción de tu app.</p>
-          <div class="code code--prompt"><pre><code>Quiero crear una app de escritorio nueva con diseño y UX de calidad, sin aspecto de hecha por IA, usando el paquete de skills de Leoglez10/agent-skills.
-
-1. Instala las skills del paquete:
-   npx skills add Leoglez10/agent-skills --skill app-escritorio-blueprint diseno-sin-slop ux-shell-escritorio registro-comandos tauri-escritorio mcp-para-app qa-visual-loop -y
-   Si npx no está disponible, clona https://github.com/Leoglez10/agent-skills y copia esas 7 carpetas completas a tu directorio de skills.
-2. Si no ves las skills en esta sesión, lee los SKILL.md directamente desde donde se instalaron. Empieza por app-escritorio-blueprint y su references/checklist-app.md.
-3. Hazme la entrevista corta de esa skill, una pregunta a la vez, y espera mis respuestas.
-4. Recorre la checklist (qué pieza aplica a mi app y cuál se descarta, con motivo) y arma el plan por fases en odd/tasks/[nombre-de-la-app].md.
-5. Avanza fase por fase cargando la skill que indica cada una. Un commit por tarea, con su verificación (tests, QA en PASS o capturas).
-6. Desde la fase 3, corre el ciclo de qa-visual-loop en cada cambio visual y repite hasta que la tabla de cobertura esté completa.
-7. No hagas push ni abras PR sin preguntarme.
-
-Mi app: [qué hace, para quién y sus pantallas principales]</code></pre><button class="copy" type="button" data-copy="Quiero crear una app de escritorio nueva con diseño y UX de calidad, sin aspecto de hecha por IA, usando el paquete de skills de Leoglez10/agent-skills.
-
-1. Instala las skills del paquete:
-   npx skills add Leoglez10/agent-skills --skill app-escritorio-blueprint diseno-sin-slop ux-shell-escritorio registro-comandos tauri-escritorio mcp-para-app qa-visual-loop -y
-   Si npx no está disponible, clona https://github.com/Leoglez10/agent-skills y copia esas 7 carpetas completas a tu directorio de skills.
-2. Si no ves las skills en esta sesión, lee los SKILL.md directamente desde donde se instalaron. Empieza por app-escritorio-blueprint y su references/checklist-app.md.
-3. Hazme la entrevista corta de esa skill, una pregunta a la vez, y espera mis respuestas.
-4. Recorre la checklist (qué pieza aplica a mi app y cuál se descarta, con motivo) y arma el plan por fases en odd/tasks/[nombre-de-la-app].md.
-5. Avanza fase por fase cargando la skill que indica cada una. Un commit por tarea, con su verificación (tests, QA en PASS o capturas).
-6. Desde la fase 3, corre el ciclo de qa-visual-loop en cada cambio visual y repite hasta que la tabla de cobertura esté completa.
-7. No hagas push ni abras PR sin preguntarme.
-
-Mi app: [qué hace, para quién y sus pantallas principales]" aria-label="Copiar el prompt para el agente"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -255,12 +269,12 @@ Mi app: [qué hace, para quién y sus pantallas principales]" aria-label="Copiar
         <p class="pc-intro">Necesitas un agente de código que soporte skills por carpeta (<code>carpeta/SKILL.md</code>). No hay runtime ni compilación.</p>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
-            <h3>Con <code>npx</code></h3><span class="badge badge--accent pc-badge">Recomendada</span>
+            <h3 class="h3-row">Con <code>npx</code> <span class="badge badge--accent">Recomendada</span></h3>
             <p>Un solo comando clona, detecta tus agentes e instala.</p>
             <figure class="mo-pc__visual pc-term">
               <div class="code"><pre><code><span class="sig">$</span> npx skills add Leoglez10/agent-skills</code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills" aria-label="Copiar el comando"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div>
               <div class="code"><pre><code><span class="cmt"># Ver qué skills hay sin instalar nada</span>
-<span class="sig">$</span> npx skills add Leoglez10/agent-skills --list</code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --list" aria-label="Copiar el comando para listar skills"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div>
+<span class="sig">$</span> npx skills add Leoglez10/agent-skills <span class="nw">--list</span></code></pre><button class="copy" type="button" data-copy="npx skills add Leoglez10/agent-skills --list" aria-label="Copiar el comando para listar skills"><svg class="ico-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/><path d="M10.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H3.5A1.5 1.5 0 0 0 2 4.5V9a1.5 1.5 0 0 0 1.5 1.5h1"/></svg><svg class="ico-done" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></button></div>
             </figure>
           </li>
           <li class="mo-pc__step">
@@ -306,7 +320,7 @@ cp -r agent-skills/repo-completo ~/.claude/skills/" aria-label="Copiar los coman
     </div>
   </section>
 
-  <section class="section" id="principios" aria-labelledby="principles-title">
+  <section class="section flow" id="principios" aria-labelledby="principles-title">
     <div class="wrap">
       <div class="section-head pr-head">
         <p class="t-label muted eyebrow">Cómo están construidas</p>
@@ -339,7 +353,7 @@ cp -r agent-skills/repo-completo ~/.claude/skills/" aria-label="Copiar los coman
           <p class="footer__lede">Apache-2.0 · Leoglez10</p>
         </div>
         <div class="span-3 start-7 footer__col"><h3>Proyecto</h3><ul><li><a href="https://github.com/Leoglez10/agent-skills">Repositorio</a></li><li><a href="https://github.com/Leoglez10/agent-skills/blob/main/README.md">README</a></li><li><a href="https://github.com/Leoglez10/agent-skills/blob/main/LICENSE">Licencia</a></li><li><a href="https://github.com/Leoglez10/agent-skills/issues">Issues</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>En esta página</h3><ul><li><a href="#skills">Skills</a></li><li><a href="#apps-escritorio">Apps de escritorio</a></li><li><a href="#instalacion">Instalación</a></li><li><a href="#principios">Principios</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>En esta página</h3><ul><li><a href="#skills">Skills</a></li><li><a href="#repo-completo">Repo completo</a></li><li><a href="#apps-escritorio">Apps de escritorio</a></li><li><a href="#instalacion">Instalación</a></li><li><a href="#principios">Principios</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Leoglez10 · Apache-2.0</span>

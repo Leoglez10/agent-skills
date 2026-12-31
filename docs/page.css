@@ -80,9 +80,6 @@ code, .mono { font-family: var(--font-mono); }
 .app-card { display: flex; flex-direction: column; }
 .app-card h3 { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
 .app-card .code { margin-top: var(--s-5); }
-.pack-list { margin: var(--s-4) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); }
-.pack-list li { line-height: 1.5; }
-.pack-note { margin-top: var(--s-5); color: var(--ink); }
 
 /* installation: each step's visual is a terminal on the lit ground */
 .pc-intro { margin-top: var(--s-4); max-width: 46ch; }
@@ -143,8 +140,49 @@ code, .mono { font-family: var(--font-mono); }
   .app-card .code { margin-top: var(--s-4); }
 }
 .h3-row { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
-.pc-badge { margin-top: var(--s-2); width: max-content; justify-self: start; align-self: start; }
 .hero__credit { color: var(--ink); }
 .code .cmt { color: #aab5aa; }
 .hero__term .loop-pause:focus-visible { outline-color: var(--p-inv-action); }
 @media (min-width: 1024px) { .code--prompt pre { max-height: none; overflow: visible; } }
+
+/* content-sized sections: the kit fixes each section to whole screens from 1280px, and lists longer
+   than that ran over the next section */
+main > .section.flow { height: auto; min-height: 0; padding-bottom: var(--s-6); }
+main > .section.flow > .wrap { height: auto; }
+
+/* one-line commands: the copy button centred on its line, inside the block */
+.code--one { align-items: center; padding-block: var(--s-1); padding-right: var(--s-1); }
+.code--one .copy { border-color: transparent; }
+.sk-card .code { margin-top: var(--s-4); }
+.sk-card .code pre { font-size: 13px; }
+
+/* repo-completo: the phrases at the left, the GitHub panel before and after at the right */
+.rc-grid { align-items: center; row-gap: var(--s-7); }
+.rc-text .section-head { margin-bottom: var(--s-6); }
+.rc-say { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+.rc-say p { margin-top: var(--s-2); color: var(--muted); font-size: var(--t-small); }
+.rc-note { margin-top: var(--s-5); max-width: 58ch; font-size: var(--t-small); }
+.rc-demo { display: grid; gap: var(--s-4); padding: clamp(16px, 4vw, 40px); border-radius: var(--r-lg); background: var(--ground-bg); color: var(--ground-ink); }
+.gh-panel { margin: 0; padding: var(--s-5); border-radius: var(--r-md); background: #0a140b; color: #e8eee8; }
+.gh-panel figcaption { font: 500 13px/1 var(--font-mono); color: #aab5aa; margin-bottom: var(--s-4); }
+.gh-panel--on figcaption { color: var(--accent); }
+.gh-panel__h { font-size: var(--t-card); font-weight: 500; margin-bottom: var(--s-2); }
+.gh-panel p { color: inherit; }
+.gh-panel .gh-panel__empty { color: #aab5aa; font-style: italic; }
+.gh-panel .gh-panel__web { margin-top: var(--s-3); font-weight: 500; color: var(--accent); overflow-wrap: anywhere; }
+.gh-panel__topics { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.gh-panel__topics li { font-size: 13px; line-height: 1; padding: 6px 10px; border-radius: 99px; background: color-mix(in oklab, var(--accent) 18%, transparent); color: var(--accent); }
+.rc-cap { font-size: 13px; color: var(--ground-ink); }
+
+/* the pack's prompt: one button copies it, the text itself opens on demand */
+.pk-prompt__top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4) var(--s-5); flex-wrap: wrap; }
+.btn-copy { min-width: 160px; }
+.btn-copy__done, .btn-copy[data-copied="true"] .btn-copy__idle { display: none; }
+.btn-copy[data-copied="true"] .btn-copy__done { display: inline; }
+.pk-details { margin-top: var(--s-4); }
+.pk-details summary { width: fit-content; min-height: 44px; display: list-item; align-content: center; cursor: pointer; font-weight: 500; }
+.pk-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.pk-details .code { margin-top: var(--s-3); }
+
+@media (max-width: 1023px) { .rc-grid > * { grid-column: 1 / -1; } }
+@media (max-width: 639px) { main > .section.flow { padding-bottom: var(--s-5); } .btn-copy { width: 100%; } }
