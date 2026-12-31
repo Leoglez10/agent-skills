@@ -10,38 +10,37 @@ Detecta el tipo de proyecto con `repository-inspection.md`, aplica la matriz de
 abajo y **toma solo las partes cuya línea `Aplica:` se cumpla**. Quita el resto.
 Nunca dejes una sección vacía ni con texto genérico para "rellenar".
 
-## Matriz de aplicabilidad (detecta, luego incluye o quita)
+Contenido: 9 instalación · 10 credenciales · 11 uso por rol · 12 conceptos · 13 importar y exportar · 13b flujos complejos · 13c modo prueba · 16 mantenimiento · 17 actualización · 18 problemas · 19 GitHub para principiantes
 
-Si una sección va o no en el README lo decide la **Matriz de secciones de
-`SKILL.md`**: es la fuente de verdad. Esta tabla no la contradice; solo dice qué
-señal buscar en el repo para llenar cada pieza. Las piezas **Casi siempre** se
-incluyen salvo evidencia en contra; las **Condicionales** que sean sub-piezas
-(advertencia de instalador, recorrido de admin, cierre de sesión) se quitan si
-falta su señal. Si la señal es algo que el usuario debería confirmar, marca
-`pendiente`.
+## Señales por pieza
+
+`readme-structure.md` decide si una sección va; esta tabla dice qué señal buscar
+en el repo para cada pieza. Sin señal, se omite. En perfil `compacto` o
+`estandar` suelen bastar instalación, primer uso y problemas conocidos; las demás
+piezas son del perfil `completo`.
 
 | Pieza | Nivel | Señal en el repo que la activa |
 |---|---|---|
-| 9. Instalación usuario final | Casi siempre | Instalador, release, ejecutable, imagen Docker o URL desplegada |
+| 9. Instalación usuario final | Habitual | Instalador, release, ejecutable, imagen Docker o URL desplegada |
 | 9. Advertencia de instalador sin firma | Condicional | Instalador distribuido **y** sin firma de código en config/CI |
 | 10. Credenciales iniciales | Condicional | Usuario/clave bootstrap en código, seed o docs |
-| 11. Cómo usar (flujos por rol) | Casi siempre | Existe UI o CLI operada por personas |
+| 11. Cómo usar (flujos por rol) | Habitual | Existe UI o CLI operada por personas |
 | 11. Recorrido de admin por pestañas | Condicional | Existe un rol admin con panel de varias secciones |
 | 11. Cerrar sesión / expiración | Condicional | Hay login, sesiones o timeout |
-| 12. Conceptos importantes | Casi siempre | Alguna regla puede confundir (estados, permisos, público/privado) |
+| 12. Conceptos importantes | Habitual | Alguna regla puede confundir (estados, permisos, público/privado) |
 | 13. Importación / exportación | Condicional | Import/export de archivos, migraciones o sincronización |
 | 13b. Flujos complejos a fondo | Condicional | Flujo con reglas, estados o varios pasos |
 | 13c. Modo prueba / entrenamiento | Condicional | Sandbox, demo, dry-run o modo de práctica |
 | 16. Mantenimiento | Condicional | Aplicación operativa con tareas periódicas |
-| 17. Actualización | Casi siempre | Hay releases, instaladores o auto-update |
+| 17. Actualización | Habitual | Hay releases, instaladores o auto-update |
 | 17b. Mantener el proyecto limpio | Condicional | Operadores/mantenedores clonan el repo; omitir en distribución solo-binario |
-| 18. Troubleshooting | Casi siempre | Hay fallos reproducibles o conocidos |
+| 18. Troubleshooting | Habitual | Hay fallos reproducibles o conocidos |
 | 19. GitHub para principiantes | Condicional | Lo mantienen no programadores, estudiantes o un equipo de escuela/oficina |
 
 Casos típicos:
 
 * **App de escritorio interna** (instalador + admin no técnico): casi todo.
-* **Web app SaaS pública**: casi todo; 9 se convierte en "cómo entrar o
+* **Web app SaaS pública**: instalación, uso y problemas; 9 se convierte en "cómo entrar o
   registrarse" y 17 en "qué cambia en cada versión".
 * **CLI para técnicos**: 11 reducido a comandos; 10 solo si hay credenciales;
   19 solo con evidencia de mantenedores no programadores.
@@ -639,13 +638,3 @@ qué los dispara (por ejemplo un tag `v*` o ejecución manual), qué hacen
 (compilan en una máquina virtual de GitHub y publican el instalador en
 Releases) y que, si fallan, GitHub lo marca en rojo. Lee el workflow real;
 no describas un CI que no existe.
-
----
-
-# Reglas de estilo para documentación de usuario
-
-* **Iconos y callouts consistentes en todo el documento**: 💡 para consejos, ⚠️ para riesgos o advertencias, 🚀 para inicio rápido o novedades, ✅ para confirmaciones, 🔒 para seguridad. Mismo significado en cada sección; no mezcles iconos para lo mismo.
-* Un icono por encabezado de sección como máximo (📦 instalación, 🚶 uso, 📥 importar, 🧪 prueba), y los mismos en todo el README.
-* **Marcadores de urgencia en encabezados** (`¡IMPORTANTE!`, `¡CAMBIAR!`) **solo donde un error pierde datos o expone acceso**: credenciales por defecto, restaurar respaldo que reemplaza la base, subir secretos. En el resto de títulos, no.
-* Español neutro con tú, nunca voseo.
-* Anti-invención: documenta solo lo que el repo demuestra. Lo que no puedas verificar, omítelo o márcalo como `pendiente`.

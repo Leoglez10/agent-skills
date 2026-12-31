@@ -7,8 +7,7 @@ body:
     attributes:
       label: Skill
       options:
-        - readme-completo
-        - repo-presentacion
+        - repo-completo
     validations:
       required: true
   - type: input

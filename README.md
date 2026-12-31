@@ -26,8 +26,7 @@ Cada skill vive en su propia carpeta y es autónoma: no hay build, no hay depend
 
 | Skill | Versión | Licencia | Qué hace | Se activa cuando dices |
 |---|---|---|---|---|
-| [`readme-completo`](./readme-completo/SKILL.md) | 2.4 | Apache-2.0 | Inspecciona un repositorio real y crea o actualiza un `README.md` profesional, verificable y comprensible para usuarios no técnicos y desarrolladores. | `readme`, `crear readme`, `mejorar readme`, `documentar proyecto`, `documentación principal`, `actualizar readme`, `hacer readme completo` |
-| [`repo-presentacion`](./repo-presentacion/SKILL.md) | 1.0 | Apache-2.0 | Audita cómo se ve un repositorio en GitHub más allá del README (About, topics, social preview, releases, archivos de comunidad) y entrega mejoras con comandos `gh` listos, sin aplicarlas sin tu aprobación. | `presentación del repo`, `mejorar repo`, `repo completo`, `About`, `topics`, `social preview`, `releases`, `community standards` |
+| [`repo-completo`](./repo-completo/SKILL.md) | 3.0 | Apache-2.0 | Escribe un `README.md` verificado contra el código y completa el panel de GitHub: descripción, web, topics y releases. Aplica los cambios directamente, guarda el estado previo y reporta. | `readme`, `documentar proyecto`, `mejorar repo`, `repo completo`, `presentación del repo`, `About`, `topics`, `tags`, `web`, `releases`, `social preview` |
 | [`pdf-darkline`](./pdf-darkline/SKILL.md) | 1.0 | Apache-2.0 | Hace el trabajo con PDF en la app Darkline cuando la tarea cabe ahí, y usa herramientas de terminal (poppler, qpdf, Ghostscript, OCRmyPDF) solo para lo que Darkline no hace. Si falta una herramienta, recomienda cómo instalarla. | `pdf`, `unir pdf`, `comprimir pdf`, `OCR`, `pdf a Word`, `html a pdf`, `pdf en lote` |
 
 ### Paquete: apps de escritorio sin slop
@@ -72,49 +71,53 @@ Mi app: [qué hace, para quién y sus pantallas principales]
 
 > 💡 Las skills se cargan al iniciar la sesión del agente. Por eso el paso 2: en la misma sesión donde se instalan, el agente las lee como archivos. En la siguiente sesión se activan solas con sus triggers.
 
-### readme-completo en detalle
+### repo-completo en detalle
 
-Crea o mejora el README principal de cualquier proyecto después de **inspeccionar el repositorio real** (código, configuración, CI, lockfiles), no a partir de suposiciones.
+Deja un repositorio listo para que otros lo entiendan y lo encuentren. Reemplaza a `readme-completo` y `repo-presentacion`: inspecciona el repo una sola vez y usa la misma frase en el README y en el panel About.
+
+| Modo | Qué hace |
+|---|---|
+| `readme` | Crea o actualiza el README. Solo toca archivos locales. |
+| `presentacion` | Completa descripción, web, topics y releases en GitHub. |
+| `todo` | Las dos cosas. Es el modo por defecto. |
 
 Sus reglas centrales:
 
-- **Principio cero — investigar antes de escribir**: si una afirmación técnica no puede verificarse en el repo, no se presenta como hecho.
-- **Source of truth jerárquico**: `package.json` manda sobre una versión escrita a mano; un workflow activo manda sobre una guía vieja de releases.
-- **Política contra documentación falsa**: nunca inventa comandos, puertos, variables de entorno, backups, releases ni licencias.
-- **Adaptación por tipo de proyecto**: una librería no necesita manual de usuario; una app de escritorio sí necesita backups y troubleshooting.
-- **Detección de contradicciones**: README dice React 18, `package.json` dice React 19 → gana el `package.json`.
-- **Badges verificables**: cada badge debe respaldarse en un dato comprobable (workflow real, release real, licencia existente). Un badge sin respaldo es una afirmación falsa.
-- **Badge ≠ tag**: los badges viven en el README; los topics de GitHub y las keywords del manifest son configuración del repositorio y se entregan como propuesta aparte.
-- **Créditos obligatorios por ascendencia**: si el proyecto es un fork, está basado en otro repo, es un port o reutiliza código de terceros, el README debe declarar origen, autor, qué cambió y licencia del origen. `—desde la v2.2—`
-- **Matriz de secciones por tipo de proyecto**: detecta si el repo es desktop, web, móvil, API, CLI, librería, infraestructura o skill, y decide qué secciones incluir. Casi todas van por defecto; solo omite una cuando el repositorio demuestra que no aplica, y lo reporta. Incluye flujos por rol, flujos complejos a fondo, respaldo en la nube, trabajo en varias computadoras, guía de GitHub para principiantes y un bloque para IAs. `—desde la v2.4—`
+- **Verifica antes de afirmar**: comandos, versiones, plataformas y enlaces salen del repo real. Lo que no se puede probar se reporta, no se inventa.
+- **Aplica sin preguntar**: los cambios del panel de GitHub se hacen directamente y al final recibes un reporte de antes y después.
+- **Guarda el estado previo**: antes de escribir en GitHub guarda descripción, web y topics dentro de `.git/`, y te da el comando para restaurarlos.
+- **No publica paquetes por accidente**: si crear un release dispararía un workflow, no lo crea y te avisa.
+- **Tamaño según el proyecto**: elige un perfil `compacto`, `estandar` o `completo`, y solo incluye una sección si hay evidencia y alguien que la necesite.
+- **Créditos obligatorios**: si el proyecto deriva de otro, declara origen, autor, cambios y licencia.
 
-Tipos de proyecto que reconoce: aplicaciones web, desktop y móviles, CLIs, librerías, APIs, backends, monorepos, infraestructura, proyectos educativos y —desde la v2.1— **skills de agente, colecciones de skills y plugins**. Este README fue generado con ella.
+> ⚠️ Los modos `presentacion` y `todo` cambian tu repositorio en GitHub sin pedir confirmación. Necesitan [`gh`](https://cli.github.com/) con sesión iniciada y permiso de administración. Si solo quieres ver qué falta, pide una auditoría.
+
+La imagen de vista previa y ocultar secciones vacías del panel no tienen API conocida: la skill te da los pasos.
+
+#### Si ya usabas las skills anteriores
+
+```bash
+npx skills add Leoglez10/agent-skills --skill repo-completo
+```
+
+Después borra las carpetas `readme-completo` y `repo-presentacion` de tu directorio de skills, para que no se activen junto con la nueva.
 
 ## Arquitectura: progressive disclosure
 
-Desde la v2.0, `readme-completo` no carga todo su contenido de una vez.
+Una skill monolítica ocupa contexto del agente **siempre**, incluso las partes que ese proyecto no necesita. Documentar una librería no requiere las reglas de respaldo.
 
-El problema: una skill monolítica ocupa contexto del agente **siempre**, incluso las partes que ese proyecto no necesita. Documentar una librería no requiere las reglas de backups; documentar una CLI no requiere las de screenshots.
-
-La solución: `SKILL.md` contiene solo el núcleo — reglas fundamentales, clasificación del proyecto, workflow y validación. El conocimiento especializado vive en `references/` y se carga **bajo demanda**.
-
-| Antes (v1.0) | Ahora (v2.2) |
-|---|---|
-| 1 archivo, 2181 líneas | `SKILL.md` de 575 líneas + 8 referencias |
-| 33 KB siempre en contexto | ~15 KB siempre + solo lo que el proyecto pida |
-
-Las referencias y cuándo se consultan:
+Por eso el `SKILL.md` de `repo-completo` contiene solo las reglas y el flujo, y lo especializado vive en `references/`, que se carga **bajo demanda**:
 
 | Referencia | Se carga cuando |
 |---|---|
-| [`repository-inspection.md`](./readme-completo/references/repository-inspection.md) | Hay que saber qué archivos leer, detectar el root real o resolver contradicciones |
-| [`readme-structure.md`](./readme-completo/references/readme-structure.md) | Ya se clasificó el proyecto y toca elegir secciones |
-| [`user-documentation.md`](./readme-completo/references/user-documentation.md) | El proyecto tiene usuarios finales o interfaz gráfica |
-| [`developer-documentation.md`](./readme-completo/references/developer-documentation.md) | El repo va a ser usado o modificado por desarrolladores |
-| [`skill-projects.md`](./readme-completo/references/skill-projects.md) | El repo **es** una skill, colección de skills o plugin de agente |
-| [`data-and-security.md`](./readme-completo/references/data-and-security.md) | Hay datos, base de datos, autenticación, secretos o backups |
-| [`badges-and-credits.md`](./readme-completo/references/badges-and-credits.md) | El README va a llevar badges, o deriva de otro repositorio (fork, plantilla, port, código vendorizado) |
-| [`writing-style.md`](./readme-completo/references/writing-style.md) | Se está en la redacción final |
+| [`repository-inspection.md`](./repo-completo/references/repository-inspection.md) | Siempre: qué leer y cómo resolver contradicciones |
+| [`github-panel.md`](./repo-completo/references/github-panel.md) | Se va a completar el panel de GitHub |
+| [`readme-structure.md`](./repo-completo/references/readme-structure.md) | Se va a escribir el README |
+| [`badges-and-credits.md`](./repo-completo/references/badges-and-credits.md) | Hay badges o el proyecto deriva de otro |
+| [`user-documentation.md`](./repo-completo/references/user-documentation.md) | Lo usan u operan personas no técnicas |
+| [`developer-documentation.md`](./repo-completo/references/developer-documentation.md) | Otros van a compilarlo o modificarlo |
+| [`data-and-security.md`](./repo-completo/references/data-and-security.md) | Guarda datos, tiene autenticación, secretos o respaldos |
+| [`skill-projects.md`](./repo-completo/references/skill-projects.md) | El repo **es** una skill, colección o plugin de agente |
 
 > 💡 El patrón es reutilizable: si escribes una skill que crece más allá de unas cientos de líneas, separa el núcleo de lo especializado y documenta en el `SKILL.md` cuándo cargar cada pieza.
 
@@ -140,8 +143,8 @@ Variantes útiles:
 # Ver qué skills hay sin instalar nada
 npx skills add Leoglez10/agent-skills --list
 
-# Instalar solo readme-completo, a un agente específico, sin prompts
-npx skills add Leoglez10/agent-skills --skill readme-completo -g -a claude-code -y
+# instalar solo repo-completo, a un agente específico, sin prompts
+npx skills add Leoglez10/agent-skills --skill repo-completo -g -a claude-code -y
 ```
 
 El CLI detecta tus agentes instalados y te pregunta a cuál instalar (o usa `-a` para elegirlo tú). Por defecto instala por symlink; agrega `--copy` si prefieres una copia física.
@@ -157,7 +160,7 @@ git clone https://github.com/Leoglez10/agent-skills.git
 Copia la carpeta completa de la skill a tu directorio de skills:
 
 ```bash
-cp -r agent-skills/readme-completo ~/.claude/skills/
+cp -r agent-skills/repo-completo ~/.claude/skills/
 ```
 
 > ⚠️ Copia la carpeta entera, no solo el `SKILL.md`. Sin `references/` al lado, la skill queda incompleta.
@@ -177,7 +180,7 @@ El agente detecta la skill automáticamente en la próxima sesión; no requiere 
 Si vas a **editar** la skill, un symlink evita mantener dos copias desincronizadas:
 
 ```bash
-ln -s "$(pwd)/agent-skills/readme-completo" ~/.claude/skills/readme-completo
+ln -s "$(pwd)/agent-skills/repo-completo" ~/.claude/skills/repo-completo
 ```
 
 Así editas el repo y el agente ve el cambio al instante.
@@ -190,23 +193,17 @@ Así editas el repo y el agente ve el cambio al instante.
 agent-skills/
 ├── .github/                  ← Plantillas de issues y PRs, imagen de vista previa
 ├── docs/                     ← Catálogo web publicado con GitHub Pages
-├── readme-completo/
-│   ├── SKILL.md              ← ⭐ Núcleo: reglas, workflow, validación
+├── repo-completo/
+│   ├── SKILL.md              ← ⭐ Reglas, modos y flujo
 │   └── references/           ← Conocimiento especializado, carga bajo demanda
 │       ├── repository-inspection.md
+│       ├── github-panel.md
 │       ├── readme-structure.md
 │       ├── user-documentation.md
 │       ├── developer-documentation.md
 │       ├── skill-projects.md
 │       ├── data-and-security.md
-│       ├── badges-and-credits.md
-│       └── writing-style.md
-├── repo-presentacion/
-│   ├── SKILL.md              ← Auditoría de la presentación en GitHub
-│   └── references/
-│       ├── audit-commands.md
-│       ├── presentation-checklist.md
-│       └── topics-and-about.md
+│       └── badges-and-credits.md
 ├── pdf-darkline/            ← PDF con Darkline primero; references/instalacion.md
 ├── app-escritorio-blueprint/ ← Entrada del paquete de apps de escritorio
 │   └── references/checklist-app.md
@@ -237,8 +234,8 @@ De toda la skill, el agente ve **siempre** dos campos: `name` y `description`. N
 
 ```yaml
 ---
-name: readme-completo
-description: "Trigger: readme, README, crear readme... Inspecciona profundamente un repositorio y crea o actualiza un README profesional..."
+name: repo-completo
+description: "Trigger: readme, documentar proyecto, mejorar repo... Escribe el README y completa el panel de GitHub con datos verificados."
 ---
 ```
 
@@ -260,11 +257,11 @@ Imperativo, reglas explícitas, criterios de decisión y tablas de "si pasa X �
 
 Todo lo que esté en el `SKILL.md` ocupa contexto **cada vez que la skill se activa**, use o no esa parte.
 
-`readme-completo` empezó como un archivo de 2181 líneas. Documentar una librería cargaba igual las reglas de backups, de screenshots y de bases de datos: contexto quemado en conocimiento irrelevante para ese proyecto.
+`repo-completo` empezó, con el nombre `readme-completo`, como un archivo de 2181 líneas. Documentar una librería cargaba igual las reglas de backups, de screenshots y de bases de datos: contexto quemado en conocimiento irrelevante para ese proyecto.
 
 La solución fue partirla:
 
-- **`SKILL.md`** → reglas que aplican siempre: qué no inventar, cómo clasificar el proyecto, el workflow, la validación.
+- **`SKILL.md`** → reglas que aplican siempre: qué no inventar, qué modo usar, el flujo y el reporte.
 - **`references/`** → conocimiento condicional, con una tabla en el `SKILL.md` que dice exactamente cuándo cargar cada archivo.
 
 > 💡 Regla práctica: si una sección de tu skill empieza con "cuando el proyecto sea X...", esa sección es candidata a salir a `references/`.
@@ -273,7 +270,7 @@ La solución fue partirla:
 
 No hay tests unitarios aquí. Se prueba activándola en un repositorio real y verificando el resultado contra los hechos: ¿los comandos existen?, ¿las versiones coinciden?, ¿los paths son reales?
 
-Por eso `readme-completo` termina con una checklist de validación: es su forma de auto-verificarse antes de entregar.
+Por eso `repo-completo` valida el README con una checklist y relee GitHub después de aplicar: es su forma de auto-verificarse antes de entregar.
 
 ## Agregar una skill nueva
 

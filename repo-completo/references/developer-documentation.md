@@ -5,6 +5,11 @@ stack, requisitos, instalación de dependencias, desarrollo, build, tests, lint,
 typecheck, scripts, estructura, arquitectura, CI/CD, releases y contribución.
 
 
+Contenido: 20 stack, setup, build y tests · 21 scripts · 22 configuración · 24 estructura · 25 arquitectura · 26 CI · 27 releases · 31 contribuir · 32 commits · 33 versionado
+
+Si existe `CONTRIBUTING.md`, este contenido va ahí o en `docs/` y el README lo
+enlaza. Incluye en el README solo lo que hace falta para compilar y ejecutar.
+
 # 20. Para programadores
 
 Esta sección debe ser precisa.
@@ -207,7 +212,8 @@ Los archivos de configuración contienen el detalle.
 
 # 24. Estructura del proyecto
 
-Esta es una de las partes más importantes.
+Solo si el repo existe para enseñar o extender, o en perfil `completo`. En los
+demás casos, enlaza `CONTRIBUTING.md` o `docs/`.
 
 Genera un árbol SELECTIVO.
 
