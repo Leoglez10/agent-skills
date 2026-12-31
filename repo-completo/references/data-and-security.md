@@ -5,6 +5,8 @@ autenticación, tenga variables sensibles, backups, migraciones, o exponga
 servicios o APIs.
 
 
+Contenido: bloques por tipo · 14 persistencia · 15 respaldo · carpeta en la nube · varias computadoras · scripts · 23 variables · 30 seguridad · revisión final
+
 # Detección de tipo de proyecto → qué bloques de datos incluir
 
 Antes de escribir las secciones 14, 15 y las nuevas de abajo, clasifica el
@@ -12,11 +14,11 @@ proyecto con la evidencia de la inspección (manifiestos, dependencias, código
 de acceso a datos, `scripts/`, workflows). Luego toma o quita bloques según la
 tabla.
 
-La **Matriz de secciones de `SKILL.md`** decide si una sección va y es la
-fuente de verdad; esta tabla la detalla por bloque de datos y usa las mismas
-reglas. Equivalencia de leyendas: ✅ = ✅, 🔶 = ◐, ❌ = —.
+`readme-structure.md` decide si una sección va; esta tabla dice qué bloques de
+datos la llenan. En perfil `compacto` o `estandar`, resumir en: dónde están los
+datos, qué se pierde al borrarlos y cómo respaldarlos.
 
-Leyenda: ✅ incluir casi siempre · 🔶 incluir solo si el repo lo prueba · ❌ omitir.
+Leyenda (perfil `completo`): ✅ incluir · 🔶 incluir solo si el repo lo prueba · ❌ omitir.
 
 | Bloque | App de escritorio / local-first | App móvil con datos locales | CLI o herramienta con estado local | Web/API con BD propia (servidor) | Web estática / librería / skill sin estado |
 |---|---|---|---|---|---|
@@ -29,9 +31,9 @@ Leyenda: ✅ incluir casi siempre · 🔶 incluir solo si el repo lo prueba · �
 
 Reglas de decisión:
 
-* **Por defecto incluye.** Si la app guarda datos locales que alguien perdería
-  al borrar una carpeta, los bloques ✅ y 🔶 de su columna se incluyen casi
-  siempre; omite solo con evidencia de que no persiste nada.
+* Si la app guarda datos locales que alguien perdería al borrar una carpeta,
+  incluye siempre ruta, advertencia de pérdida y respaldo. Los demás bloques,
+  solo en perfil `completo` y con evidencia.
 * Si el tipo es ambiguo (por ejemplo, app web empaquetada como escritorio),
   clasifica por **dónde viven los datos**: en el equipo del usuario → columna
   local-first; en un servidor → columna web/API.
@@ -42,48 +44,10 @@ Reglas de decisión:
   respaldo automático).
 * No inventes un tipo para justificar un bloque: si no hay evidencia, ❌.
 
-## Marcadores de urgencia en encabezados
-
-Usa etiquetas de urgencia **solo** en secciones donde un error pierde datos
-o expone acceso. En el resto, encabezado normal.
-
-```markdown
-## 📁 Dónde están guardadas las cosas
-## 💾 Respaldo y recuperación (¡IMPORTANTE!)
-## 🔐 Seguridad y acceso (¡IMPORTANTE!)
-## 🖥️ Trabajar en varias computadoras (¡IMPORTANTE!)
-```
-
-* ⚠️ para una advertencia que evita pérdida de datos.
-* 🚨 para algo que corrompe datos o expone credenciales.
-* No uses estos marcadores en secciones decorativas, de instalación normal
-  o de créditos: diluyen la advertencia real.
-
-## Bloques plegables para alternativas
-
-Usa `<details><summary>` para rutas manuales o de respaldo (copiar archivos
-sin la app, scripts opcionales, comandos por sistema operativo) y deja visible
-la ruta principal, corta.
-
-```markdown
-<details>
-<summary>Copiar el archivo a mano (sin la app)</summary>
-
-1. Cierra la app.
-2. ...
-
-</details>
-```
-
-Deja una línea en blanco después de `</summary>` y antes de `</details>` para
-que el Markdown interno se renderice. No escondas dentro de un `<details>`
-las advertencias ⚠️/🚨: esas siempre quedan visibles.
-
----
 
 # 14. Persistencia de datos
 
-Aplica: siempre que la app guarde datos locales; omitir solo si no persiste nada.
+Aplica: siempre que la app guarde datos locales.
 
 Para aplicaciones que almacenan datos localmente, explica dónde.
 
@@ -611,57 +575,6 @@ Nunca publiques secretos al documentarlos.
 
 ---
 
-# Política contra documentación falsa
-
-Antes de afirmar:
-
-```text
-"funciona offline"
-```
-
-encuentra evidencia.
-
-Antes de afirmar:
-
-```text
-"soporta Windows 10 y 11"
-```
-
-encuentra evidencia.
-
-Antes de afirmar:
-
-```text
-"crea backups automáticos"
-```
-
-encuentra evidencia.
-
-Antes de afirmar:
-
-```text
-"el build se publica automáticamente"
-```
-
-revisa el workflow.
-
-Antes de afirmar:
-
-```text
-"los datos nunca salen de la computadora"
-```
-
-busca:
-
-* fetch;
-* axios;
-* SDKs;
-* telemetry;
-* APIs;
-* analytics;
-* servicios externos.
-
----
 
 # Revisión de seguridad antes de publicar
 

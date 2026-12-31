@@ -28,7 +28,7 @@ Gracias por querer mejorar estas skills. Este repo no tiene build ni dependencia
 
 ## Commits
 
-Usa [Conventional Commits](https://www.conventionalcommits.org/): `feat(readme-completo): ...`, `fix(repo-presentacion): ...`, `docs: ...`.
+Usa [Conventional Commits](https://www.conventionalcommits.org/): `feat(repo-completo): ...`, `fix(pdf-darkline): ...`, `docs: ...`.
 
 ## Licencia
 

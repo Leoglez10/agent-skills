@@ -75,7 +75,7 @@ Documenta también:
 * cómo desinstalar;
 * si `SKILL.md` se recarga en caliente o requiere reiniciar la sesión.
 
-NUNCA inventes un comando de instalación. Si no hay instalador, decilo.
+NUNCA inventes un comando de instalación. Si no hay instalador, dilo.
 
 
 # Estructura de README recomendada
@@ -120,7 +120,7 @@ convenciones), incluye una sección que explique:
 * **Cómo probarla**: activarla en un repo real y verificar el resultado.
 
 Usa los ejemplos REALES del repositorio, no ejemplos genéricos. Si una skill del
-repo usa progressive disclosure, mostrala como caso.
+repo usa progressive disclosure, muéstrala como caso.
 
 
 # Errores frecuentes a evitar
